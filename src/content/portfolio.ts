@@ -15,6 +15,10 @@ import notebookChat from "@/assets/projects/notebook-chat.webp"; // file names b
 import artistHome from "@/assets/projects/artist-home.webp";
 import artistDashboard from "@/assets/projects/artist-dashboard.webp";
 import artistEditor from "@/assets/projects/artist-editor.webp";
+import artistEvents from "@/assets/projects/artist-events.webp";
+import romanceHome from "@/assets/projects/romance-home.webp";
+import romanceQuestion from "@/assets/projects/romance-question.webp";
+import romanceProfile from "@/assets/projects/romance-profile.webp"; // made-up answers from the e2e test
 import portfolioHome from "@/assets/projects/portfolio-home.webp";
 import portfolioTabs from "@/assets/projects/portfolio-tabs.webp";
 import portfolioFeats from "@/assets/projects/portfolio-feats.webp";
@@ -149,7 +153,7 @@ export interface Project {
   slug: string;
   category: "backend" | "fullstack" | "frontend" | "devops" | "mobile";
   tone: Tone;
-  icon: "server" | "layers" | "palette" | "cloud" | "glasses" | "book" | "mic" | "box" | "eye";
+  icon: "server" | "layers" | "palette" | "cloud" | "glasses" | "book" | "mic" | "box" | "eye" | "heart";
   tags: string[];
   /** null = private repo: the button shows as disabled with a "private repo" note. */
   github: string | null;
@@ -398,54 +402,117 @@ export const projects: Project[] = [
     },
   },
   {
+    // Renamed from "Artists Portfolio Maker" to Doodallery; the slug stays so old links keep working.
     slug: "artists-portfolio-maker", category: "fullstack", tone: "peach", icon: "palette",
-    tags: ["TypeScript", "Next.js", "Fastify", "PostgreSQL", "S3 / R2 storage", "Playwright", "pnpm monorepo"],
+    tags: ["TypeScript", "Next.js", "Fastify", "PostgreSQL", "Domain-driven design", "S3 / R2 storage", "Asaas", "Docker Compose", "Playwright", "pnpm monorepo"],
     github: null, live: null, thumb: null,
-    gallery: [artistHome, artistDashboard, artistEditor],
+    gallery: [artistHome, artistDashboard, artistEditor, artistEvents],
     text: {
       en: {
-        title: "Artists Portfolio Maker",
-        short: "A portfolio builder for illustrators (work in progress).",
-        summary: "A platform where artists upload their work, arrange it into galleries and pages, style it with templates and publish their own portfolio site. It's a TypeScript monorepo with a Next.js studio and a Fastify API on PostgreSQL. It's my newest project: the core works locally and is covered by tests, but it isn't production-ready yet, since payments, email and hosting still need real-world setup.",
-        problem: "Artists need a portfolio that shows their work nicely without having to learn web design, and their unpublished images must stay private until they decide to share them.",
-        solution: "The API is split into domain modules (identity, tenancy, media, portfolio, billing…) and every query is scoped to the artist's own space. Images go to private storage, either the local disk or any S3-compatible service like Cloudflare R2, and anonymous visitors can only load them while the portfolio is published; unpublishing takes that access away again. The Next.js studio has a visual section editor with autosave and a revision history.",
+        title: "Doodallery",
+        short: "A portfolio builder and business studio for illustrators (work in progress).",
+        summary: "Doodallery (formerly Artists Portfolio Maker) is a platform where artists upload their work, arrange it into galleries and pages, style it with one of four templates and publish their own portfolio site. It has grown into a whole studio: commissions, comics and characters, a shop, and business tools for artists who sell at conventions and fairs, like an event planner, sales and expenses, and stock. It's a TypeScript monorepo with a Next.js studio and a Fastify API on PostgreSQL, organised with domain-driven design. Everything works locally and is covered by tests, but it isn't public yet: payments, email, storage and hosting still need real-world setup.",
+        problem: "Artists need a portfolio that shows their work nicely without having to learn web design, and their unpublished images must stay private until they decide to share them. Artists who sell at fairs also juggle deadlines, booth fees, sales and stock across spreadsheets and chat apps.",
+        solution: "The API is split into 21 domain modules (identity, tenancy, media, portfolio, billing, planner, ledger, inventory…), with architecture tests that keep the layers apart, and every query is scoped to the artist's own space. Images go to private storage, either the local disk or any S3-compatible service like Cloudflare R2, and anonymous visitors can only load them while the portfolio is published. The Next.js studio has a visual section editor with autosave and a revision history, and the business area keeps events, sales and stock in one place, with spreadsheet import and export. Plan limits are enforced on the server, with subscriptions through Asaas.",
         features: [
-          "Artwork library with JPEG/PNG/WebP uploads, captions, alt text and featured works",
-          "Galleries and pages with reordering, plus a visual section editor with undo/redo",
-          "Private draft preview, publish and unpublish (which also removes public access to the images)",
-          "Revision history you can restore from",
+          "Four templates (Gallery, Creative, Showcase, Story) and a visual section editor with undo/redo, autosave and revision history",
+          "Artwork library, galleries and pages, with private draft preview, publish and unpublish (which also removes public access to the images)",
+          "Commission requests with a studio inbox, comics with scheduled chapters, character profiles and a shop with external checkout",
+          "Event planner for fairs and open calls: statuses, checklists, email reminders and iCal calendar feeds",
+          "Sales, expenses and stock with a dashboard, plus spreadsheet import and export (CSV, XLSX and Notion)",
           "Tenant isolation, plan limits and subscription billing (so far tested with a mock payment provider)",
-          "Integration tests plus Playwright browser tests for the main artist journeys",
+          "Integration tests on a disposable PostgreSQL and Playwright browser tests for the main artist journeys",
         ],
       },
       pt: {
-        title: "Artists Portfolio Maker",
-        short: "Um criador de portfólios para ilustradores (em desenvolvimento).",
-        summary: "Uma plataforma em que artistas enviam suas obras, organizam tudo em galerias e páginas, escolhem um template e publicam o próprio site de portfólio. É um monorepo em TypeScript com um estúdio em Next.js e uma API em Fastify sobre PostgreSQL. É meu projeto mais novo: o núcleo funciona localmente e tem testes, mas ainda não está pronto para produção, porque pagamentos, e-mail e hospedagem ainda precisam ser configurados de verdade.",
-        problem: "Artistas precisam de um portfólio que mostre bem o trabalho deles sem precisar aprender web design, e as imagens não publicadas têm que continuar privadas até eles decidirem compartilhar.",
-        solution: "A API é dividida em módulos de domínio (identidade, tenancy, mídia, portfólio, cobrança…) e toda consulta fica restrita ao espaço do próprio artista. As imagens vão para um armazenamento privado, seja o disco local ou qualquer serviço compatível com S3, como o Cloudflare R2, e visitantes anônimos só conseguem carregá-las enquanto o portfólio está publicado; despublicar tira esse acesso de novo. O estúdio em Next.js tem um editor visual de seções com salvamento automático e histórico de revisões.",
+        title: "Doodallery",
+        short: "Um criador de portfólios e estúdio de negócios para ilustradores (em desenvolvimento).",
+        summary: "O Doodallery (antes chamado Artists Portfolio Maker) é uma plataforma em que artistas enviam suas obras, organizam tudo em galerias e páginas, escolhem um dos quatro templates e publicam o próprio site de portfólio. Ele cresceu e virou um estúdio completo: encomendas, quadrinhos e personagens, uma loja e ferramentas de negócio para artistas que vendem em eventos e feiras, como um planejador de eventos, vendas e despesas, e estoque. É um monorepo em TypeScript com um estúdio em Next.js e uma API em Fastify sobre PostgreSQL, organizado com domain-driven design. Tudo funciona localmente e tem testes, mas ainda não está no ar: pagamentos, e-mail, armazenamento e hospedagem ainda precisam ser configurados de verdade.",
+        problem: "Artistas precisam de um portfólio que mostre bem o trabalho deles sem precisar aprender web design, e as imagens não publicadas têm que continuar privadas até eles decidirem compartilhar. Quem vende em feiras ainda se divide entre prazos, valor da mesa, vendas e estoque em planilhas e apps de mensagem.",
+        solution: "A API é dividida em 21 módulos de domínio (identidade, tenancy, mídia, portfólio, cobrança, eventos, financeiro, estoque…), com testes de arquitetura que mantêm as camadas separadas, e toda consulta fica restrita ao espaço do próprio artista. As imagens vão para um armazenamento privado, seja o disco local ou qualquer serviço compatível com S3, como o Cloudflare R2, e visitantes anônimos só conseguem carregá-las enquanto o portfólio está publicado. O estúdio em Next.js tem um editor visual de seções com salvamento automático e histórico de revisões, e a área de negócios reúne eventos, vendas e estoque num só lugar, com importação e exportação de planilhas. Os limites de cada plano são aplicados no servidor, com assinaturas pelo Asaas.",
         features: [
-          "Biblioteca de obras com upload de JPEG/PNG/WebP, legendas, texto alternativo e destaques",
-          "Galerias e páginas com reordenação, e um editor visual de seções com desfazer/refazer",
-          "Prévia privada do rascunho, publicar e despublicar (o que também tira o acesso público às imagens)",
-          "Histórico de revisões que pode ser restaurado",
+          "Quatro templates (Gallery, Creative, Showcase, Story) e um editor visual de seções com desfazer/refazer, salvamento automático e histórico de revisões",
+          "Biblioteca de obras, galerias e páginas, com prévia privada do rascunho, publicar e despublicar (o que também tira o acesso público às imagens)",
+          "Pedidos de encomenda com caixa de entrada no estúdio, quadrinhos com capítulos agendados, fichas de personagem e uma loja com checkout externo",
+          "Planejador de feiras e chamadas abertas: status, checklists, lembretes por e-mail e calendário iCal",
+          "Vendas, despesas e estoque com um painel, e importação e exportação de planilhas (CSV, XLSX e Notion)",
           "Isolamento entre artistas, limites por plano e assinatura (por enquanto testada com um provedor de pagamento simulado)",
-          "Testes de integração e testes de navegador com Playwright para os principais fluxos do artista",
+          "Testes de integração num PostgreSQL descartável e testes de navegador com Playwright para os principais fluxos do artista",
         ],
       },
       ja: {
-        title: "Artists Portfolio Maker",
-        short: "イラストレーターのためのポートフォリオ作成サービス（開発中）。",
-        summary: "アーティストが作品をアップロードし、ギャラリーやページにまとめ、テンプレートで見た目を整えて、自分のポートフォリオサイトを公開できるプラットフォームです。Next.js のスタジオと、PostgreSQL を使う Fastify のAPIからなる TypeScript のモノレポです。いちばん新しいプロジェクトで、中心となる機能はローカルで動いてテストもありますが、決済・メール・ホスティングの本番設定が残っているので、まだ本番公開はできません。",
-        problem: "アーティストには、Webデザインを学ばなくても作品をきれいに見せられるポートフォリオが必要です。そして、まだ公開していない画像は、本人が決めるまで非公開のままでなければいけません。",
-        solution: "APIはドメインごとのモジュール（認証、テナント、メディア、ポートフォリオ、課金…）に分かれていて、すべてのクエリがそのアーティスト自身のスペースに限定されます。画像はローカルディスクか Cloudflare R2 などの S3 互換ストレージに非公開で保存され、ポートフォリオが公開されている間だけ匿名の訪問者が読み込めます。非公開に戻すと、そのアクセスもなくなります。Next.js のスタジオには自動保存と履歴つきのビジュアルセクションエディターがあります。",
+        title: "Doodallery",
+        short: "イラストレーターのためのポートフォリオ作成＆ビジネス管理スタジオ（開発中）。",
+        summary: "Doodallery（旧名 Artists Portfolio Maker）は、アーティストが作品をアップロードし、ギャラリーやページにまとめ、4つのテンプレートから見た目を選んで、自分のポートフォリオサイトを公開できるプラットフォームです。今では、コミッション、漫画やキャラクター、ショップ、そしてイベントや即売会で作品を売るアーティストのためのビジネス機能（イベント管理、売上と経費、在庫）まで備えたスタジオに成長しました。Next.js のスタジオと、PostgreSQL を使う Fastify のAPIからなる TypeScript のモノレポで、ドメイン駆動設計で整理しています。すべてローカルで動いてテストもありますが、決済・メール・ストレージ・ホスティングの本番設定が残っているので、まだ公開していません。",
+        problem: "アーティストには、Webデザインを学ばなくても作品をきれいに見せられるポートフォリオが必要です。そして、まだ公開していない画像は、本人が決めるまで非公開のままでなければいけません。即売会で売る人は、締め切り、出展料、売上、在庫をスプレッドシートやチャットアプリでばらばらに管理しがちです。",
+        solution: "APIは21のドメインモジュール（認証、テナント、メディア、ポートフォリオ、課金、イベント、会計、在庫…）に分かれていて、レイヤーの分離はアーキテクチャテストで守っています。すべてのクエリはそのアーティスト自身のスペースに限定されます。画像はローカルディスクか Cloudflare R2 などの S3 互換ストレージに非公開で保存され、ポートフォリオが公開されている間だけ匿名の訪問者が読み込めます。Next.js のスタジオには自動保存と履歴つきのビジュアルセクションエディターがあり、ビジネス機能ではイベント・売上・在庫を一か所で管理し、スプレッドシートの読み込みと書き出しもできます。プランごとの上限はサーバー側で適用し、サブスクリプションは Asaas で処理します。",
         features: [
-          "JPEG/PNG/WebP のアップロード、キャプション、代替テキスト、おすすめ作品の設定ができる作品ライブラリ",
-          "並べ替えできるギャラリーとページ、元に戻す／やり直しつきのビジュアルセクションエディター",
-          "下書きの非公開プレビュー、公開と非公開（非公開にすると画像の公開アクセスも消える）",
-          "復元できるリビジョン履歴",
+          "4つのテンプレート（Gallery・Creative・Showcase・Story）と、元に戻す／やり直し・自動保存・履歴つきのビジュアルセクションエディター",
+          "作品ライブラリ、ギャラリー、ページ。下書きの非公開プレビュー、公開と非公開（非公開にすると画像の公開アクセスも消える）",
+          "受信箱つきのコミッション依頼、予約公開できる漫画の章、キャラクタープロフィール、外部決済のショップ",
+          "即売会や公募のためのイベント管理：ステータス、チェックリスト、メールのリマインダー、iCal カレンダー",
+          "ダッシュボードつきの売上・経費・在庫管理と、スプレッドシートの読み込み・書き出し（CSV・XLSX・Notion）",
           "テナントの分離、プランごとの上限、サブスクリプション課金（現在はモックの決済サービスでテスト）",
-          "結合テストと、主なアーティストの操作を確かめる Playwright のブラウザテスト",
+          "使い捨ての PostgreSQL で動く結合テストと、主なアーティストの操作を確かめる Playwright のブラウザテスト",
+        ],
+      },
+    },
+  },
+  {
+    slug: "romantic-preference-profile", category: "fullstack", tone: "pink", icon: "heart",
+    tags: ["TypeScript", "NestJS", "Prisma", "PostgreSQL", "React", "TanStack Query", "Zod", "Tailwind", "Playwright", "Docker"],
+    github: null, live: null, thumb: null,
+    gallery: [romanceHome, romanceQuestion, romanceProfile],
+    text: {
+      en: {
+        title: "Romantic Preference Profile",
+        short: "A research-based questionnaire that turns what you look for in a partner into a descriptive profile.",
+        summary: "An anonymous, adaptive questionnaire (in Portuguese) about what a person looks for in a romantic partner. It ends in a profile that describes what is decisive, what is flexible and what depends on the situation, and every sentence shows which answers it came from. On purpose, it doesn't predict attraction or compatibility. The questions are built on a research base I put together from published studies on partner preferences, and the questionnaire has already been through two pilot rounds. A solo project: a NestJS API, a React app and an admin area for the research content.",
+        problem: "Most \"what's your type?\" quizzes are a handful of loose questions with a made-up score. Taking preferences seriously means questions grounded in research, noticing when answers contradict each other, being honest about what the result can and can't say, and treating very personal answers with real privacy care.",
+        solution: "The backend decides every step: each published questionnaire version stores its rules as data, so the flow adapts to what matters to each person (core questions, triage, topic blocks ordered by relevance, trade-offs between priorities, and checks when answers conflict). A deterministic analysis engine classifies each preference, and the profile is generated from templates, so the same answers always produce the same text. Nothing that identifies the respondent is stored: the session lives in an httpOnly cookie, answers to the optional adult module are encrypted with AES-256-GCM, and people can export or delete everything at any time. Questionnaire versions and scoring settings can't change once published, so a finished profile never changes behind anyone's back.",
+        features: [
+          "Adaptive flow in three lengths, driven by rules stored with each published questionnaire version",
+          "Trade-off questions, plus a conflict screen when a rating and the comparisons tell different stories",
+          "A descriptive profile in 20 sections, where every sentence shows the answers and rules behind it",
+          "Export as PDF, JSON or CSV, and one-click deletion of everything",
+          "Anonymous sessions, encrypted answers for the adult module and automatic data retention periods",
+          "Admin panel for evidence, topics, the question bank and its review stages, versions and scoring settings",
+          "A research base of 168 evidence records from published studies, with optional research consent and an anonymised dataset export",
+          "API tests on a real PostgreSQL and Playwright tests that walk through a whole questionnaire on a phone",
+        ],
+      },
+      pt: {
+        title: "Perfil de Preferências Românticas",
+        short: "Um questionário baseado em pesquisa que transforma o que você procura em alguém num perfil descritivo.",
+        summary: "Um questionário anônimo e adaptativo sobre o que uma pessoa procura num parceiro ou parceira. No fim, ele gera um perfil que descreve o que é decisivo, o que é flexível e o que depende da situação, e cada frase mostra de quais respostas ela veio. De propósito, ele não prevê atração nem compatibilidade. As perguntas partem de uma base de pesquisa que montei a partir de estudos publicados sobre preferências amorosas, e o questionário já passou por duas rodadas de piloto. É um projeto solo: uma API em NestJS, um app em React e uma área administrativa para o conteúdo da pesquisa.",
+        problem: "A maioria dos testes de \"qual é o seu tipo?\" são umas poucas perguntas soltas com uma nota inventada. Levar preferências a sério significa ter perguntas baseadas em pesquisa, perceber quando as respostas se contradizem, ser honesto sobre o que o resultado pode ou não dizer e tratar respostas muito pessoais com cuidado real de privacidade.",
+        solution: "O back-end decide cada passo: cada versão publicada do questionário guarda suas regras como dados, então o fluxo se adapta ao que importa para cada pessoa (perguntas centrais, triagem, blocos de temas ordenados por relevância, comparações entre prioridades e checagens quando as respostas entram em conflito). Um motor de análise determinístico classifica cada preferência, e o perfil é gerado a partir de templates, então as mesmas respostas sempre geram o mesmo texto. Nada que identifique a pessoa é guardado: a sessão fica num cookie httpOnly, as respostas do módulo adulto opcional são criptografadas com AES-256-GCM, e dá para exportar ou apagar tudo a qualquer momento. Versões do questionário e configurações de pontuação não mudam depois de publicadas, então um perfil finalizado nunca muda sem a pessoa saber.",
+        features: [
+          "Fluxo adaptativo em três durações, guiado por regras guardadas em cada versão publicada do questionário",
+          "Perguntas de comparação, e uma tela de conflito quando a nota e as comparações contam histórias diferentes",
+          "Um perfil descritivo em 20 seções, em que cada frase mostra as respostas e as regras por trás dela",
+          "Exportação em PDF, JSON ou CSV, e exclusão de tudo com um clique",
+          "Sessões anônimas, respostas do módulo adulto criptografadas e prazos automáticos de retenção dos dados",
+          "Painel administrativo para evidências, temas, o banco de perguntas e suas etapas de revisão, versões e configurações de pontuação",
+          "Uma base de pesquisa com 168 registros de evidência de estudos publicados, com consentimento opcional para pesquisa e exportação anonimizada dos dados",
+          "Testes da API num PostgreSQL real e testes com Playwright que percorrem um questionário inteiro no celular",
+        ],
+      },
+      ja: {
+        title: "恋愛の好みプロフィール",
+        short: "パートナーに求めるものを、研究にもとづく質問から「説明するプロフィール」にまとめるアンケート。",
+        summary: "恋愛のパートナーに何を求めているかを答える、匿名のアダプティブなアンケートです（ポルトガル語）。最後に、何が決め手で、何が柔軟で、何が状況しだいなのかを説明するプロフィールができあがり、どの文もどの回答から来たのかを示します。あえて、惹かれ合うかどうかや相性の予測はしません。質問は、パートナー選びの好みに関する論文から私がまとめた研究データにもとづいていて、すでに2回のパイロットテストを行いました。NestJS のAPI、React のアプリ、研究コンテンツ用の管理画面まで一人で作ったプロジェクトです。",
+        problem: "「あなたのタイプは？」系の診断の多くは、いくつかの質問と根拠のない点数だけでできています。好みをきちんと扱うには、研究にもとづいた質問、回答どうしの矛盾への気づき、結果で言えることと言えないことへの正直さ、そしてとても個人的な回答へのしっかりしたプライバシー配慮が必要です。",
+        solution: "次に何を出すかはすべてバックエンドが決めます。公開されたアンケートのバージョンごとにルールをデータとして持っているので、その人にとって大事なことに合わせて流れが変わります（基本の質問、振り分け、関連度順のテーマ別ブロック、優先順位の比較、回答が食い違ったときの確認）。決定的な分析エンジンが好みを分類し、プロフィールはテンプレートから作るので、同じ回答からはいつも同じ文章ができます。回答者を特定できる情報は保存しません。セッションは httpOnly の Cookie にあり、任意の成人向けモジュールの回答は AES-256-GCM で暗号化され、いつでもすべてを書き出したり削除したりできます。アンケートのバージョンと採点設定は公開後に変更できないので、完成したプロフィールが知らないうちに変わることはありません。",
+        features: [
+          "公開バージョンごとに保存されたルールで進む、3つの長さから選べるアダプティブな流れ",
+          "優先順位を比べる質問と、評価と比較の結果が食い違ったときの確認画面",
+          "20のセクションからなる説明的なプロフィール。どの文にも、もとになった回答とルールを表示",
+          "PDF・JSON・CSV での書き出しと、ワンクリックでの全データ削除",
+          "匿名のセッション、成人向けモジュールの回答の暗号化、データの自動保存期限",
+          "エビデンス、テーマ、質問バンクとそのレビュー段階、バージョン、採点設定を扱う管理画面",
+          "論文から集めた168件のエビデンス記録による研究データ。研究への協力は任意で、匿名化したデータの書き出しも可能",
+          "実際の PostgreSQL で動くAPIテストと、スマートフォンでアンケートを最後まで進める Playwright のテスト",
         ],
       },
     },
